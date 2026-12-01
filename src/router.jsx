@@ -1,7 +1,7 @@
 import {createRoutesFromElements, createBrowserRouter,Route} from "react-router-dom";
-import Registration from "./pages/Registration";
 import Login from "./pages/Login";
 import App from "./App";
+import Home from "./pages/Home";
 
 
 const router = createBrowserRouter(
@@ -9,6 +9,7 @@ const router = createBrowserRouter(
     <>
       <Route path="/" element={<App></App>}></Route>
       <Route path="/login" element={<Login></Login>}></Route>
+      <Route path="/home" element={<Home></Home>}></Route>
     </>
   )
 );
