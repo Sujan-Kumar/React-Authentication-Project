@@ -5,7 +5,7 @@ import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
 import app from "../Firebase/firebase.config";
 import toast, { Toaster } from "react-hot-toast";
 import { Link, useNavigate } from "react-router-dom";
-import { DNA } from 'react-loader-spinner'
+import { DNA } from "react-loader-spinner";
 
 const Login = () => {
   const auth = getAuth(app);
@@ -14,24 +14,48 @@ const Login = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
 
+  // Regular Expression
+  const lowercaseRegex = /^(?=.*[a-z])/;
+  const upperCaseRegex = /(?=.*[A-Z])/;
+  const digitRegex = /(?=.*\d)/;
+  const specialCharacterRegex = /(?=.*[@$!%*?&])/;
+  const minmaxRegex = /^[A-Za-z\d@$!%*?&]{8,15}$/;
+
   const handleSignIn = () => {
-    setLoading(true);
-    signInWithEmailAndPassword(auth, email, password)
-      .then((userCredential) => {
-        console.log(userCredential.user.email);
-        toast.success('LogIn Successful');
-        setTimeout(()=>{
-          navigate('/home');
-        },2000);
-        
-      })
-      .catch((error) => {
-        const errorCode = error.code;
-        if(errorCode.includes('auth/invalid-credential')){
-           toast.error('Invalid Credential');
-        }
-      })
-      .finally(()=>{setLoading(false)});
+    if (!password) {
+      toast.error("Enter Your Confirm Password");
+    } else if (!lowercaseRegex.test(password)) {
+      toast.error("Lowercase Required");
+    } else if (!upperCaseRegex.test(password)) {
+      toast.error("Uppercase Required");
+    } else if (!specialCharacterRegex.test(password)) {
+      toast.error("Special Character Required");
+    } else if (!minmaxRegex.test(password)) {
+      toast.error("Password Length Credential Violated");
+    } else if (!digitRegex.test(password)) {
+      toast.error("Digit Required");
+    } else if (!email) {
+      toast.error("Enter Email Address");
+    } else if (password) {
+      setLoading(true);
+      signInWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+          console.log(userCredential.user.email);
+          toast.success("LogIn Successful");
+          setTimeout(() => {
+            navigate("/home");
+          }, 2000);
+        })
+        .catch((error) => {
+          const errorCode = error.code;
+          if (errorCode.includes("auth/invalid-credential")) {
+            toast.error("Invalid Credential");
+          }
+        })
+        .finally(() => {
+          setLoading(false);
+        });
+    }
   };
 
   return (
@@ -49,20 +73,21 @@ const Login = () => {
           id="outlined-basic"
           label="Enter Password"
           variant="outlined"
+          type="password"
         />
         <Button onClick={handleSignIn} variant="contained" disabled={loading}>
-         {loading?(
-          <DNA
-            visible={true}
-            height="50"
-            width="50"
-            ariaLabel="dna-loading"
-            wrapperStyle={{}}
-            wrapperClass="dna-wrapper"
-          />
-         )
-         :
-         ('Log In')}
+          {loading ? (
+            <DNA
+              visible={true}
+              height="50"
+              width="50"
+              ariaLabel="dna-loading"
+              wrapperStyle={{}}
+              wrapperClass="dna-wrapper"
+            />
+          ) : (
+            "Log In"
+          )}
         </Button>
 
         <p className="text-center">

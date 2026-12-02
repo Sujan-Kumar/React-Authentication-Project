@@ -6,6 +6,25 @@ import app from "../Firebase/firebase.config";
 import toast, { Toaster } from "react-hot-toast";
 import { Link, useNavigate } from "react-router-dom";
 import { Bars } from "react-loader-spinner";
+import { FaRegEye } from "react-icons/fa6";
+import { FaRegEyeSlash } from "react-icons/fa6";
+import styled from "styled-components";
+
+const MyCustomButton = styled(Button)({
+  width: "150px",
+  fontSize: "23px",
+  fontWeight: "bold",
+  background: "red",
+  "&:hover": {
+    backgroundColor: "red",
+    borderColor: "#0062cc",
+    boxShadow: "none",
+  },
+});
+
+const MyCustomInput = styled(TextField)({
+  width: "100%",
+});
 
 const Registration = () => {
   const auth = getAuth(app);
@@ -15,12 +34,11 @@ const Registration = () => {
   const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
   // const passwordRegex =/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@.#$!%*?&])[A-Za-z\d@.#$!%*?&]{8,15}$/;
 
-    const lowercaseRegex = /^(?=.*[a-z])/;
-    const upperCaseRegex = /(?=.*[A-Z])/;
-    const digitRegex = /(?=.*\d)/;
-    const specialCharacterRegex = /(?=.*[@$!%*?&])/;
-    const minmaxRegex = /[A-Za-z\d@$!%*?&]{8,15}$/;
-
+  const lowercaseRegex = /^(?=.*[a-z])/;
+  const upperCaseRegex = /(?=.*[A-Z])/;
+  const digitRegex = /(?=.*\d)/;
+  const specialCharacterRegex = /(?=.*[@$!%*?&])/;
+  const minmaxRegex = /^[A-Za-z\d@$!%*?&]{8,15}$/;
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -33,35 +51,32 @@ const Registration = () => {
   const [passworderror, setPasswordError] = useState("");
   const [confirmpassworderror, setConfirmPasswordError] = useState("");
 
+  const [showpassword, setShowPassword] = useState(false);
+
   const handleSignUp = () => {
+    //UserName Validation
     if (!userName) {
       setUserNameError("Enter Your User Name");
     }
 
-
     //Email Validation
     if (!email) {
       setEmailError("Ener Your Email");
-    }
-    else if(!emailRegex.test(email)){
-        // setEmailError("Enter Valid Email Address");
-          toast.error('Invalid Email Address');
+    } else if (!emailRegex.test(email)) {
+      // setEmailError("Enter Valid Email Address");
+      toast.error("Invalid Email Address");
     }
 
     if (!password) {
       setPasswordError("Enter Your Password");
-    }
-    else if(!lowercaseRegex.test(password)){
-      toast.error('Lowercase Required');
-    }
-    else if(!upperCaseRegex.test(password)){
-      toast.error('Uppercase Required');
-    }
-    else if(!specialCharacterRegex.test(password)){
-      toast.error('Special Character Required');
-    }
-    else if(!minmaxRegex.test(password)){
-      toast.error('Password Length Credential Violated');
+    } else if (!lowercaseRegex.test(password)) {
+      toast.error("Lowercase Required");
+    } else if (!upperCaseRegex.test(password)) {
+      toast.error("Uppercase Required");
+    } else if (!specialCharacterRegex.test(password)) {
+      toast.error("Special Character Required");
+    } else if (!minmaxRegex.test(password)) {
+      toast.error("Password Length Credential Violated");
       // setPasswordError('Minimum Eight Character Password Required')
     }
 
@@ -70,14 +85,28 @@ const Registration = () => {
     //   setPasswordError('Enter Valid Password');
     // }
 
-
     if (!confirmPassword) {
       setConfirmPasswordError("Enter Your Confirm Password");
+    } else if (!lowercaseRegex.test(confirmPassword)) {
+      toast.error("Lowercase Required");
+    } else if (!upperCaseRegex.test(confirmPassword)) {
+      toast.error("Uppercase Required");
+    } else if (!specialCharacterRegex.test(confirmPassword)) {
+      toast.error("Special Character Required");
+    } else if (!minmaxRegex.test(confirmPassword)) {
+      toast.error("Password Length Credential Violated");
+      // setPasswordError('Minimum Eight Character Password Required')
+    } else if (!digitRegex.test(confirmPassword)) {
+      toast.error("Digit Required");
+    } else if (password !== confirmPassword) {
+      setConfirmPasswordError("Password Doesn't Match");
     }
 
-
-
-    if (userName && email && password && confirmPassword) {
+    // else if(!passwordRegex.test(password)){
+    //   toast.error("Strong Password Required");
+    //   setPasswordError('Enter Valid Password');
+    // }
+    else if (userName && email && password && confirmPassword) {
       setLoading(true);
       createUserWithEmailAndPassword(auth, email, password)
         .then((userCredential) => {
@@ -100,13 +129,10 @@ const Registration = () => {
     }
   };
 
-
-
-
   return (
     <div className="flex justify-center items-center h-screen">
       <div className="flex flex-col gap-y-5 w-125 bg-blue-300 px-8 py-10 rounded-lg">
-        <TextField
+        <MyCustomInput
           onChange={(e) => {
             setUserName(e.target.value);
             setUserNameError("");
@@ -120,7 +146,7 @@ const Registration = () => {
             {usernameerror}
           </p>
         )}
-        <TextField
+        <MyCustomInput
           onChange={(e) => {
             setEmail(e.target.value);
             setEmailError("");
@@ -134,51 +160,83 @@ const Registration = () => {
             {emailerror}
           </p>
         )}
-        <TextField
-          onChange={(e) => {
-            setPassword(e.target.value);
-            setPasswordError("");
-          }}
-          type="password"
-          id="outlined-basic"
-          label="Enter Password"
-          variant="outlined"
-        />
+
+        <div className="relative">
+          <MyCustomInput
+            onChange={(e) => {
+              setPassword(e.target.value);
+              setPasswordError("");
+            }}
+            type={showpassword ? "text" : "password"}
+            id="outlined-basic"
+            label="Enter Password"
+            variant="outlined"
+          />
+
+          {showpassword ? (
+            <FaRegEyeSlash
+              onClick={() => {
+                setShowPassword(!showpassword);
+              }}
+              className="absolute top-1/2 right-3 -translate-y-1/2"
+            />
+          ) : (
+            <FaRegEye
+              onClick={() => {
+                setShowPassword(!showpassword);
+              }}
+              className="absolute top-1/2 right-3 -translate-y-1/2"
+            />
+          )}
+        </div>
+
         {passworderror && (
           <p className="bg-red-400 py-1 px-3 rounded-md text-white">
             {passworderror}
           </p>
         )}
-        <TextField
-          onChange={(e) => {
-            setConfirmPassword(e.target.value);
-            setConfirmPasswordError("");
-          }}
-          type="password"
-          id="outlined-basic"
-          label="Confirm Password"
-          variant="outlined"
-        />
-        {confirmpassworderror && (
-          <p className="bg-red-400 py-1 px-3 rounded-md text-white">
-            Enter Confirm Password
-          </p>
-        )}
-        <Button onClick={handleSignUp} variant="contained" disabled={loading}>
-          {loading ? (
-            <Bars
-              height="80"
-              width="80"
-              color="#4fa94d"
-              ariaLabel="bars-loading"
-              wrapperStyle={{}}
-              wrapperClass=""
-              visible={true}
-            />
-          ) : (
-            "Sign Up"
+
+        <div className="relative">
+          <MyCustomInput
+            onChange={(e) => {
+              setConfirmPassword(e.target.value);
+              setConfirmPasswordError("");
+            }}
+            type={showpassword ? "text" : "password"}
+            id="outlined-basic"
+            label="Confirm Password"
+            variant="outlined"
+          />
+          {confirmpassworderror && (
+            <p className="bg-red-400 py-1 px-3 rounded-md text-white">
+              {confirmpassworderror}
+            </p>
           )}
-        </Button>
+        </div>
+
+        {/* Sign Up Button Design */}
+        <div className="text-center">
+          <MyCustomButton
+            onClick={handleSignUp}
+            variant="contained"
+            disabled={loading}
+          >
+            {loading ? (
+              <Bars
+                height="80"
+                width="80"
+                color="#4fa94d"
+                ariaLabel="bars-loading"
+                wrapperStyle={{}}
+                wrapperClass=""
+                visible={true}
+              />
+            ) : (
+              "Sign Up"
+            )}
+          </MyCustomButton>
+        </div>
+
         <p className="text-center">
           Already Have an Account?
           <Link to="/login">
