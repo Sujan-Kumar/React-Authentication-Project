@@ -34,6 +34,7 @@ const Registration = () => {
   const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
   // const passwordRegex =/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@.#$!%*?&])[A-Za-z\d@.#$!%*?&]{8,15}$/;
 
+  //Password Regex Breakdown
   const lowercaseRegex = /^(?=.*[a-z])/;
   const upperCaseRegex = /(?=.*[A-Z])/;
   const digitRegex = /(?=.*\d)/;
@@ -223,8 +224,8 @@ const Registration = () => {
           >
             {loading ? (
               <Bars
-                height="80"
-                width="80"
+                height="50"
+                width="50"
                 color="#4fa94d"
                 ariaLabel="bars-loading"
                 wrapperStyle={{}}

@@ -21,7 +21,18 @@ const Login = () => {
   const specialCharacterRegex = /(?=.*[@$!%*?&])/;
   const minmaxRegex = /^[A-Za-z\d@$!%*?&]{8,15}$/;
 
+  //Email Regex
+  const emailRegex =  /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+
   const handleSignIn = () => {
+
+    //Email Validation
+    if(!email){
+        toast.error("Enter Email Address");
+    }else if(!emailRegex.test(email)){
+        toast.error('Enter Valid Email Address');
+    }
+
     if (!password) {
       toast.error("Enter Your Confirm Password");
     } else if (!lowercaseRegex.test(password)) {
@@ -34,8 +45,6 @@ const Login = () => {
       toast.error("Password Length Credential Violated");
     } else if (!digitRegex.test(password)) {
       toast.error("Digit Required");
-    } else if (!email) {
-      toast.error("Enter Email Address");
     } else if (password) {
       setLoading(true);
       signInWithEmailAndPassword(auth, email, password)
