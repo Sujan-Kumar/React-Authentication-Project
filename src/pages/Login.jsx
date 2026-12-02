@@ -49,7 +49,7 @@ const Login = () => {
       setLoading(true);
       signInWithEmailAndPassword(auth, email, password)
         .then((userCredential) => {
-          console.log(userCredential.user.email);
+          console.log(userCredential);
           toast.success("LogIn Successful");
           setTimeout(() => {
             navigate("/home");

@@ -1,7 +1,11 @@
 import React, { useState } from "react";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
-import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  sendEmailVerification,
+} from "firebase/auth";
 import app from "../Firebase/firebase.config";
 import toast, { Toaster } from "react-hot-toast";
 import { Link, useNavigate } from "react-router-dom";
@@ -111,6 +115,10 @@ const Registration = () => {
       setLoading(true);
       createUserWithEmailAndPassword(auth, email, password)
         .then((userCredential) => {
+        
+          console.log(userCredential);
+          sendEmailVerification(auth.currentUser)
+          
           toast.success("Registration Successfull");
           setTimeout(() => {
             navigate("/login");
