@@ -148,7 +148,7 @@ const Login = () => {
             className="flex items-center cursor-pointer py-2 border border-black/50 gap-x-3 w-35 rounded-md justify-center hover:bg-blue-300 transition-all"
           >
             <IoLogoFacebook />
-            <p>Google</p>
+            <p>Facebook</p>
           </div>
         </div>
         <TextField

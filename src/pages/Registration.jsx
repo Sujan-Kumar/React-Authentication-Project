@@ -16,7 +16,7 @@ import styled from "styled-components";
 
 const MyCustomButton = styled(Button)({
   width: "150px",
-  fontSize: "23px",
+  fontSize: "20px",
   fontWeight: "bold",
   background: "red",
   "&:hover": {
@@ -80,6 +80,8 @@ const Registration = () => {
       toast.error("Uppercase Required");
     } else if (!specialCharacterRegex.test(password)) {
       toast.error("Special Character Required");
+    } else if (!digitRegex.test(password)) {
+      toast.error("Digit Required");
     } else if (!minmaxRegex.test(password)) {
       toast.error("Password Length Credential Violated");
       // setPasswordError('Minimum Eight Character Password Required')
@@ -115,10 +117,9 @@ const Registration = () => {
       setLoading(true);
       createUserWithEmailAndPassword(auth, email, password)
         .then((userCredential) => {
-        
           console.log(userCredential);
-          sendEmailVerification(auth.currentUser)
-                
+          sendEmailVerification(auth.currentUser);
+
           toast.success("Registration Successfull");
           setTimeout(() => {
             navigate("/login");
@@ -217,7 +218,7 @@ const Registration = () => {
             variant="outlined"
           />
           {confirmpassworderror && (
-            <p className="bg-blue-400 py-1 px-3 rounded-md text-white">
+            <p className="bg-blue-400 py-1 px-3 rounded-md text-white mt-5">
               {confirmpassworderror}
             </p>
           )}
