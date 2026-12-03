@@ -118,7 +118,7 @@ const Registration = () => {
         
           console.log(userCredential);
           sendEmailVerification(auth.currentUser)
-          
+                
           toast.success("Registration Successfull");
           setTimeout(() => {
             navigate("/login");
@@ -140,7 +140,7 @@ const Registration = () => {
 
   return (
     <div className="flex justify-center items-center h-screen">
-      <div className="flex flex-col gap-y-5 w-125 bg-blue-300 px-8 py-10 rounded-lg">
+      <div className="flex flex-col gap-y-5 w-125 bg-amber-100 px-8 py-10 rounded-lg">
         <MyCustomInput
           onChange={(e) => {
             setUserName(e.target.value);
@@ -151,7 +151,7 @@ const Registration = () => {
           variant="outlined"
         />
         {usernameerror && (
-          <p className="bg-red-400 py-1 px-3 rounded-md text-white">
+          <p className="bg-blue-400 py-1 px-3 rounded-md text-white">
             {usernameerror}
           </p>
         )}
@@ -165,7 +165,7 @@ const Registration = () => {
           variant="outlined"
         />
         {emailerror && (
-          <p className="bg-red-400 py-1 px-3 rounded-md text-white">
+          <p className="bg-blue-400 py-1 px-3 rounded-md text-white">
             {emailerror}
           </p>
         )}
@@ -200,7 +200,7 @@ const Registration = () => {
         </div>
 
         {passworderror && (
-          <p className="bg-red-400 py-1 px-3 rounded-md text-white">
+          <p className="bg-blue-400 py-1 px-3 rounded-md text-white">
             {passworderror}
           </p>
         )}
@@ -217,7 +217,7 @@ const Registration = () => {
             variant="outlined"
           />
           {confirmpassworderror && (
-            <p className="bg-red-400 py-1 px-3 rounded-md text-white">
+            <p className="bg-blue-400 py-1 px-3 rounded-md text-white">
               {confirmpassworderror}
             </p>
           )}
@@ -246,8 +246,8 @@ const Registration = () => {
           </MyCustomButton>
         </div>
 
-        <p className="text-center">
-          Already Have an Account?
+        <p className="text-center ">
+          <span className="hover:underline">Already Have an Account?</span>
           <Link to="/login">
             <span className="text-blue-500 font-medium">Log In</span>
           </Link>
