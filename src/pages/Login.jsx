@@ -116,7 +116,8 @@ const Login = () => {
 
   //Signin With Facebook
   const signInWithFacebookFnc = () => {
-    console.log("Sign In With Facebook");
+    // console.log("Sign In With Facebook");
+    toast.error("Functionality Will be Addd Later");
   };
 
   //Password Reset Link Sent Via Email
